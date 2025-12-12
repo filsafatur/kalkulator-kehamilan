@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Kehamilan Lengkap</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤰 Kalkulator Kehamilan & Perkembangan Janin</h1>
+            <p>Masukkan tanggal Hari Pertama Haid Terakhir (HPHT) Anda untuk mengetahui Hari Perkiraan Lahir (HPL) dan informasi perkembangan janin setiap minggunya.</p>
+        </header>
+
+        <main>
+            <div class="card">
+                <h2>Masukkan Data HPHT Anda</h2>
+                <form id="kalkulator-form">
+                    <div class="form-grup">
+                        <label for="tanggal">Tanggal</label>
+                        <input type="number" id="tanggal" min="1" max="31" required placeholder="DD">
+                    </div>
+                    <div class="form-grup">
+                        <label for="bulan">Bulan</label>
+                        <select id="bulan" required>
+                            <option value="">Pilih Bulan</option>
+                            <option value="0">Januari</option>
+                            <option value="1">Februari</option>
+                            <option value="2">Maret</option>
+                            <option value="3">April</option>
+                            <option value="4">Mei</option>
+                            <option value="5">Juni</option>
+                            <option value="6">Juli</option>
+                            <option value="7">Agustus</option>
+                            <option value="8">September</option>
+                            <option value="9">Oktober</option>
+                            <option value="10">November</option>
+                            <option value="11">Desember</option>
+                        </select>
+                    </div>
+                    <div class="form-grup">
+                        <label for="tahun">Tahun</label>
+                        <input type="number" id="tahun" min="2023" max="2030" required placeholder="YYYY">
+                    </div>
+                    <button type="submit" class="btn-hitung">Hitung Sekarang</button>
+                </form>
+            </div>
+
+            <div id="hasil" class="card hasil-container sembunyi">
+                <h2>Hasil Perhitungan Anda</h2>
+                <div class="hasil-grid">
+                    <div class="hasil-item">
+                        <h3>Hari Perkiraan Lahir (HPL)</h3>
+                        <p id="hpl"></p>
+                    </div>
+                    <div class="hasil-item">
+                        <h3>Usia Kehamilan Saat Ini</h3>
+                        <p id="usia-kehamilan"></p>
+                    </div>
+                    <div class="hasil-item">
+                        <h3>Trimester</h3>
+                        <p id="trimester"></p>
+                    </div>
+                </div>
+                
+                <div id="info-perkembangan" class="sembunyi">
+                    <h3>Perkembangan Janin Minggu Ini</h3>
+                    <div id="perkembangan-janin">
+                        <!-- Konten perkembangan janin akan dimasukkan oleh JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Informasi yang disediakan di sini hanya untuk tujuan pendidikan dan tidak boleh menggantikan nasihat medis profesional.</p>
+			<p>Made with ❤️ by Fatkhurrochman</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

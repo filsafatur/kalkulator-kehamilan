@@ -1,0 +1,208 @@
+:root {
+    --warna-utama: #6d28d9;
+    --warna-sekunder: #a78bfa;
+    --warna-latar: #f5f3ff;
+    --warna-teks: #1f2937;
+    --warna-putih: #ffffff;
+    --bayangan: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --radius-border: 12px;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--warna-latar);
+    color: var(--warna-teks);
+    margin: 0;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+header h1 {
+    color: var(--warna-utama);
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 1.1rem;
+    color: #4b5563;
+}
+
+.card {
+    background-color: var(--warna-putih);
+    border-radius: var(--radius-border);
+    padding: 30px;
+    box-shadow: var(--bayangan);
+    margin-bottom: 30px;
+}
+
+.card h2 {
+    margin-top: 0;
+    margin-bottom: 25px;
+    color: var(--warna-utama);
+    border-bottom: 2px solid var(--warna-sekunder);
+    padding-bottom: 10px;
+}
+
+#kalkulator-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    align-items: end;
+}
+
+.form-grup {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-grup label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+.form-grup input,
+.form-grup select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-grup input:focus,
+.form-grup select:focus {
+    outline: none;
+    border-color: var(--warna-utama);
+    box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.2);
+}
+
+.btn-hitung {
+    background: linear-gradient(90deg, var(--warna-utama), var(--warna-sekunder));
+    color: var(--warna-putih);
+    border: none;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.3s;
+    grid-column: 1 / -1; /* Tombol memenuhi lebar grid */
+    margin-top: 10px;
+}
+
+.btn-hitung:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 10px -3px rgb(0 0 0 / 0.15);
+}
+
+.sembunyi {
+    display: none;
+}
+
+.hasil-container {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hasil-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.hasil-item {
+    background-color: var(--warna-latar);
+    padding: 20px;
+    border-radius: var(--radius-border);
+}
+
+.hasil-item h3 {
+    margin-top: 0;
+    font-size: 1rem;
+    color: var(--warna-utama);
+    font-weight: 600;
+}
+
+.hasil-item p {
+    margin-bottom: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--warna-teks);
+}
+
+#info-perkembangan h3 {
+    color: var(--warna-utama);
+    margin-bottom: 15px;
+    text-align: center;
+    font-size: 1.5rem;
+}
+
+#perkembangan-janin {
+    background-color: #eef2ff;
+    border-left: 5px solid var(--warna-sekunder);
+    padding: 20px;
+    border-radius: 8px;
+}
+
+#perkembangan-janin h4 {
+    margin-top: 0;
+    color: var(--warna-utama);
+    font-size: 1.3rem;
+}
+
+#perkembangan-janin p {
+    margin-bottom: 0;
+}
+
+
+footer {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 0.9rem;
+    color: #6b7280;
+}
+
+/* Responsif */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 10px;
+    }
+    
+    header h1 {
+        font-size: 2rem;
+    }
+
+    #kalkulator-form {
+        grid-template-columns: 1fr;
+    }
+
+    .hasil-item p {
+        font-size: 1.2rem;
+    }
+}
